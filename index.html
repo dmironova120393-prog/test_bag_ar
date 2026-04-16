@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Devil wears Prada Bag Try On</title>
+    
+    <!-- Model Viewer Support -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg: #ffffff;
+            --ink: #000000;
+            --muted: #666666;
+            --accent: #f0f0f0;
+        }
+
+        *, *::before, *::after { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ── Luxury Header ── */
+        header {
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        /* ── 3D Viewer Section ── */
+        .viewer-container {
+            width: 100%;
+            aspect-ratio: 1 / 1.1;
+            position: relative;
+            background: #ffffff;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            --poster-color: transparent;
+            /* Focus on the bag details */
+            --min-camera-orbit: auto 0deg auto;
+            --max-camera-orbit: auto 180deg auto;
+        }
+
+        /* ── Product Info ── */
+        .product-details {
+            padding: 30px 24px 150px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .brand-tag {
+            font-family: 'Bodoni Moda', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--ink);
+        }
+
+        .product-name {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* ── Bottom AR Interaction ── */
+        .cta-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            padding-bottom: max(24px, env(safe-area-inset-bottom));
+            background: linear-gradient(to top, rgba(255,255,255,1) 80%, rgba(255,255,255,0));
+            z-index: 100;
+        }
+
+        .ar-button {
+            background: var(--ink);
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 20px;
+            border-radius: 2px; /* Sharper edges for a more formal look */
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ar-button:active {
+            opacity: 0.9;
+            transform: scale(0.99);
+        }
+
+        .ar-icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .instruction {
+            text-align: center;
+            font-size: 0.6rem;
+            color: var(--muted);
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Prada</h1>
+        <div class="subtitle">The Galleria AR Experience</div>
+    </header>
+
+    <div class="viewer-container">
+        <!-- Using bag.glb as the source -->
+        <model-viewer
+            id="bagViewer"
+            src="bag.glb"
+            ios-src="bag.usdz"
+            alt="Luxury Bag AR Prototype"
+            camera-controls
+            auto-rotate
+            shadow-intensity="1.5"
+            shadow-softness="1"
+            environment-image="neutral"
+            exposure="1.2"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-orbit="0deg 75deg 105%"
+            touch-action="pan-y"
+        >
+        </model-viewer>
+    </div>
+
+    <div class="product-details">
+        <span class="brand-tag">Collection Accessoire 2024</span>
+        <h2 class="product-name">Galleria Saffiano</h2>
+        <p class="description">
+            A hallmark of Prada's identity, this bag is defined by its clean lines and refined leather. 
+            Use the AR viewer to inspect the texture, hardware, and true-to-life scale in your environment.
+        </p>
+    </div>
+
+    <div class="cta-container">
+        <button class="ar-button" onclick="activateAR()">
+            <svg class="ar-icon" viewBox="0 0 24 24">
+                <path d="M7,2V5H10V7H7V10H5V7H2V5H5V2H7M11,2V5H14V7H11V10H9V7H6V5H9V2H11M19,2A2,2 0 0,1 21,4V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V12H5V20H19V4H11V2H19Z" />
+            </svg>
+            View in your space
+        </button>
+        <div class="instruction">Scan your surface to place the accessory</div>
+    </div>
+
+    <script>
+        function activateAR() {
+            const viewer = document.querySelector('#bagViewer');
+            if (viewer.canActivateAR) {
+                viewer.activateAR();
+            } else {
+                alert("This device is not compatible with AR features.");
+            }
+        }
+    </script>
+
+</body>
+</html>
